@@ -1,5 +1,5 @@
 import { FAVORITES_SET_ALL, FAVORITES_ADD, FAVORITES_REMOVE } from './actions'
-import type { FavoritesAction } from './actions'
+import type { RootAction } from '../actions'
 
 interface FavoritesState {
   readonly data: string[]
@@ -11,7 +11,7 @@ const initialState: FavoritesState = {
 
 export const favoritesReducer = (
   state: FavoritesState = initialState,
-  action: FavoritesAction,
+  action: RootAction,
 ): FavoritesState => {
   switch (action.type) {
     case FAVORITES_SET_ALL:

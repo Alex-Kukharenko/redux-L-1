@@ -1,8 +1,7 @@
 import type { GroupContactsDto } from 'src/types/dto/GroupContactsDto'
 import { GROUP_SET_ALL } from './actions'
-import type { GroupsAction } from './actions'
-
-interface GroupsState {
+import type { RootAction } from '../actions'
+export interface GroupsState {
   readonly data: GroupContactsDto[]
 }
 
@@ -12,7 +11,7 @@ const initialState: GroupsState = {
 
 export const groupsReducer = (
   state: GroupsState = initialState,
-  action: GroupsAction,
+  action: RootAction,
 ): GroupsState => {
   switch (action.type) {
     case GROUP_SET_ALL:
