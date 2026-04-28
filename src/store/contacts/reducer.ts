@@ -1,7 +1,6 @@
 import type { ContactDto } from 'src/types/dto/ContactDto'
 import { CONTACTS_SET_ALL } from './actions'
 import { ContactsAction } from './actions'
-import { stat } from 'fs'
 
 interface ContactsState {
   readonly data: ContactDto[]
