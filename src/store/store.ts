@@ -1,4 +1,5 @@
-import { createStore, combineReducers, compose, StoreEnhancer } from 'redux'
+import { createStore, combineReducers, compose, StoreEnhancer, applyMiddleware } from 'redux'
+import { thunk } from 'redux-thunk'
 import { contactsReducer } from './contacts/reducer'
 import { groupsReducer } from './groups/reducer'
 import { favoritesReducer } from './favorites/reducer'
@@ -17,7 +18,11 @@ const rootReducer = combineReducers({
   favorites: favoritesReducer,
 })
 
-export const store = createStore(rootReducer, undefined, composeEnhancers() as StoreEnhancer)
+export const store = createStore(
+  rootReducer,
+  undefined,
+  composeEnhancers(applyMiddleware(thunk)) as StoreEnhancer,
+)
 
 export type RootState = ReturnType<typeof rootReducer>
 export type AppDispatch = typeof store.dispatch

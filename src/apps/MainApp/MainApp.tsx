@@ -4,10 +4,10 @@ import { DATA_CONTACT, DATA_GROUP_CONTACT } from 'src/__data__'
 import { Layout } from 'src/components/Layout'
 import { ContactListPage, ContactPage, FavoriteListPage, GroupListPage, GroupPage } from 'src/pages'
 
-import { useAppDispatch } from 'src/store/hooks'
 import { contactsSetAll } from 'src/store/contacts/actions'
-import { groupsSetAll } from 'src/store/groups/actions'
 import { favoritesSetAll } from 'src/store/favorites/actions'
+import { groupsSetAll } from 'src/store/groups/actions'
+import { useAppDispatch } from 'src/store/hooks'
 import './MainApp.scss'
 
 export const MainApp = () => {
