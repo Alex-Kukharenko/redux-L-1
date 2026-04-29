@@ -27,27 +27,9 @@ export const MainApp = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Layout />}>
-            <Route
-              index
-              element={
-                <ContactListPage
-                  contactsState={contactsState}
-                  favoriteContactsState={favoriteContactsState}
-                  groupContactsState={groupContactsState}
-                />
-              }
-            />
+            <Route index element={<ContactListPage />} />
             <Route path="contact">
-              <Route
-                index
-                element={
-                  <ContactListPage
-                    contactsState={contactsState}
-                    favoriteContactsState={favoriteContactsState}
-                    groupContactsState={groupContactsState}
-                  />
-                }
-              />
+              <Route index element={<ContactListPage />} />
               <Route
                 path=":contactId"
                 element={
