@@ -3,7 +3,7 @@ import './MainApp.scss'
 import { ThemeProvider } from 'react-bootstrap'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from 'src/components/Layout'
-import { ContactListPage, GroupPage, ContactPage, FavoritListPage, GroupListPage } from 'src/pages'
+import { ContactListPage, GroupPage, ContactPage, FavoriteListPage, GroupListPage } from 'src/pages'
 import { ContactDto } from 'src/types/dto/ContactDto'
 import { FavoriteContactsDto } from 'src/types/dto/FavoriteContactsDto'
 import { GroupContactsDto } from 'src/types/dto/GroupContactsDto'
@@ -60,16 +60,7 @@ export const MainApp = () => {
               />
             </Route>
             <Route path="groups">
-              <Route
-                index
-                element={
-                  <GroupListPage
-                    contactsState={contactsState}
-                    favoriteContactsState={favoriteContactsState}
-                    groupContactsState={groupContactsState}
-                  />
-                }
-              />
+              <Route index element={<GroupListPage />} />
               <Route
                 path=":groupId"
                 element={
@@ -84,7 +75,7 @@ export const MainApp = () => {
             <Route
               path="favorit"
               element={
-                <FavoritListPage
+                <FavoriteListPage
                   contactsState={contactsState}
                   favoriteContactsState={favoriteContactsState}
                   groupContactsState={groupContactsState}
