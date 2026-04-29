@@ -1,11 +1,15 @@
-import { memo } from 'react'
+import { memo, useMemo } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { ContactCard } from 'src/components/ContactCard'
 import { useAppSelector } from 'src/store/hooks'
 
 export const FavoriteListPage = memo(() => {
-  const contacts = useAppSelector((state) =>
-    state.contacts.data.filter(({ id }) => state.favorites.data.includes(id)),
+  const allContacts = useAppSelector((state) => state.contacts.data)
+  const favoriteIds = useAppSelector((state) => state.favorites.data)
+
+  const contacts = useMemo(
+    () => allContacts.filter(({ id }) => favoriteIds.includes(id)),
+    [allContacts, favoriteIds],
   )
 
   return (

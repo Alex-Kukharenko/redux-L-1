@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useMemo } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useParams } from 'react-router-dom'
 import { ContactCard } from 'src/components/ContactCard'
@@ -11,12 +11,13 @@ export const GroupPage = memo(() => {
   const groupContacts = useAppSelector((state) =>
     state.groups.data.find(({ id }) => id === groupId),
   )
-  const contacts = useAppSelector((state) =>
-    groupContacts
-      ? state.contacts.data.filter(({ id }) => groupContacts.contactIds.includes(id))
-      : [],
-  )
+  const allContacts = useAppSelector((state) => state.contacts.data)
 
+  const contacts = useMemo(
+    () =>
+      groupContacts ? allContacts.filter(({ id }) => groupContacts.contactIds.includes(id)) : [],
+    [allContacts, groupContacts],
+  )
   return (
     <Row className="g-4">
       {groupContacts ? (

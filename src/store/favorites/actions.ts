@@ -19,17 +19,17 @@ interface FavoritesRemoveAction {
 
 export type FavoritesAction = FavoritesSetAllAction | FavoritesAddAction | FavoritesRemoveAction
 
-export const FavoritesSetAll = (ids: string[]): FavoritesSetAllAction => ({
+export const favoritesSetAll = (ids: string[]): FavoritesSetAllAction => ({
   type: FAVORITES_SET_ALL,
   payload: ids,
 })
 
-export const FavoritesAdd = (id: string): FavoritesAddAction => ({
+export const favoritesAdd = (id: string): FavoritesAddAction => ({
   type: FAVORITES_ADD,
   payload: id,
 })
 
-export const FavoritesRemove = (id: string): FavoritesRemoveAction => ({
+export const favoritesRemove = (id: string): FavoritesRemoveAction => ({
   type: FAVORITES_REMOVE,
   payload: id,
 })

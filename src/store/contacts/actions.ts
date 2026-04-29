@@ -8,7 +8,7 @@ interface ContactsSetAllAction {
 
 export type ContactsAction = ContactsSetAllAction
 
-export const ContactsSetAll = (contacts: ContactDto[]): ContactsSetAllAction => ({
+export const contactsSetAll = (contacts: ContactDto[]): ContactsSetAllAction => ({
   type: CONTACTS_SET_ALL,
   payload: contacts,
 })
