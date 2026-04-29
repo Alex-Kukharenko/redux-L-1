@@ -72,16 +72,7 @@ export const MainApp = () => {
                 }
               />
             </Route>
-            <Route
-              path="favorit"
-              element={
-                <FavoriteListPage
-                  contactsState={contactsState}
-                  favoriteContactsState={favoriteContactsState}
-                  groupContactsState={groupContactsState}
-                />
-              }
-            />
+            <Route path="favorit" element={<FavoriteListPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
