@@ -61,16 +61,7 @@ export const MainApp = () => {
             </Route>
             <Route path="groups">
               <Route index element={<GroupListPage />} />
-              <Route
-                path=":groupId"
-                element={
-                  <GroupPage
-                    contactsState={contactsState}
-                    favoriteContactsState={favoriteContactsState}
-                    groupContactsState={groupContactsState}
-                  />
-                }
-              />
+              <Route path=":groupId" element={<GroupPage />} />
             </Route>
             <Route path="favorit" element={<FavoriteListPage />} />
           </Route>
