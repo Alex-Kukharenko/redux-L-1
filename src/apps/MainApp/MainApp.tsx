@@ -9,20 +9,23 @@ import { favoritesSetAll } from 'src/store/favorites/actions'
 import { groupsSetAll } from 'src/store/groups/actions'
 import { useAppDispatch } from 'src/store/hooks'
 import './MainApp.scss'
+import { useEffect } from 'react'
+import { fetchContacts } from 'src/store/contacts/thunk'
+import { fetchGroup } from 'src/store/groups/thunk'
 
 export const MainApp = () => {
   const dispatch = useAppDispatch()
-  dispatch(contactsSetAll(DATA_CONTACT))
-  dispatch(groupsSetAll(DATA_GROUP_CONTACT))
-  dispatch(
-    favoritesSetAll([
-      DATA_CONTACT[0].id,
-      DATA_CONTACT[1].id,
-      DATA_CONTACT[2].id,
-      DATA_CONTACT[3].id,
-    ]),
-  )
 
+ useEffect(()=> {
+  dispatch(fetchContacts())
+  dispatch(fetchGroup())
+  dispatch(favoritesSetAll([
+    DATA_CONTACT[0].id,
+    DATA_CONTACT[1].id,
+    DATA_CONTACT[2].id,
+    DATA_CONTACT[3].id
+  ]))
+ }, [dispatch])
   return (
     <ThemeProvider
       breakpoints={['xxxl', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs', 'xxs']}

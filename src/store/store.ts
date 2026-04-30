@@ -1,8 +1,9 @@
 import { createStore, combineReducers, compose, StoreEnhancer, applyMiddleware } from 'redux'
-import { thunk } from 'redux-thunk'
+import { thunk, ThunkDispatch } from 'redux-thunk'
 import { contactsReducer } from './contacts/reducer'
 import { groupsReducer } from './groups/reducer'
 import { favoritesReducer } from './favorites/reducer'
+import { RootAction } from './actions'
 
 declare global {
   interface Window {
@@ -25,4 +26,4 @@ export const store = createStore(
 )
 
 export type RootState = ReturnType<typeof rootReducer>
-export type AppDispatch = typeof store.dispatch
+export type AppDispatch = ThunkDispatch<RootState, void, RootAction>

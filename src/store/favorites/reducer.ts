@@ -1,4 +1,4 @@
-import { FAVORITES_SET_ALL, FAVORITES_ADD, FAVORITES_REMOVE } from './actions'
+import { FAVORITES_SET_ALL } from './actions'
 import type { RootAction } from '../actions'
 
 interface FavoritesState {
@@ -19,16 +19,7 @@ export const favoritesReducer = (
         ...state,
         data: action.payload,
       }
-    case FAVORITES_ADD:
-      return {
-        ...state,
-        data: [...state.data, action.payload],
-      }
-    case FAVORITES_REMOVE:
-      return {
-        ...state,
-        data: state.data.filter((id) => id !== action.payload),
-      }
+  
     default:
       return state
   }

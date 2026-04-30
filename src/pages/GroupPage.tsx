@@ -4,10 +4,14 @@ import { useParams } from 'react-router-dom'
 import { ContactCard } from 'src/components/ContactCard'
 import { Empty } from 'src/components/Empty'
 import { GroupContactsCard } from 'src/components/GroupContactsCard'
+import { Loader } from 'src/components/Loader'
 import { useAppSelector } from 'src/store/hooks'
 
 export const GroupPage = memo(() => {
   const { groupId } = useParams()
+   const loading = useAppSelector(state => 
+    state.groups.loading || state.contacts.loading
+  );
   const groupContacts = useAppSelector((state) =>
     state.groups.data.find(({ id }) => id === groupId),
   )
@@ -18,6 +22,7 @@ export const GroupPage = memo(() => {
       groupContacts ? allContacts.filter(({ id }) => groupContacts.contactIds.includes(id)) : [],
     [allContacts, groupContacts],
   )
+    if (loading) return <Loader/>;
   return (
     <Row className="g-4">
       {groupContacts ? (
