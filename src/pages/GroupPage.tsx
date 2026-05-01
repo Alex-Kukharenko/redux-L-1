@@ -5,32 +5,32 @@ import { ContactCard } from 'src/components/ContactCard'
 import { Empty } from 'src/components/Empty'
 import { GroupContactsCard } from 'src/components/GroupContactsCard'
 import { Loader } from 'src/components/Loader'
+import { useContacts } from 'src/query/useContacts'
+import { useGroups } from 'src/query/useGroups'
 import { useAppSelector } from 'src/store/hooks'
 
 export const GroupPage = memo(() => {
   const { groupId } = useParams()
-   const loading = useAppSelector(state => 
-    state.groups.loading || state.contacts.loading
-  );
-  const groupContacts = useAppSelector((state) =>
-    state.groups.data.find(({ id }) => id === groupId),
-  )
-  const allContacts = useAppSelector((state) => state.contacts.data)
+
+  const { data: allContacts = [], isLoading: contactsLoading } = useContacts()
+  const { data: groups = [], isLoading: groupsLoading } = useGroups()
+
+  const groupsContacts = groups.find(({ id }) => id === groupId)
 
   const contacts = useMemo(
     () =>
-      groupContacts ? allContacts.filter(({ id }) => groupContacts.contactIds.includes(id)) : [],
-    [allContacts, groupContacts],
+      groupsContacts ? allContacts.filter(({ id }) => groupsContacts.contactIds.includes(id)) : [],
+    [allContacts, groupsContacts],
   )
-    if (loading) return <Loader/>;
+  if (contactsLoading || groupsLoading) return <Loader />
   return (
     <Row className="g-4">
-      {groupContacts ? (
+      {groupsContacts ? (
         <>
           <Col xxl={12}>
             <Row xxl={3}>
               <Col className="mx-auto">
-                <GroupContactsCard groupContacts={groupContacts} />
+                <GroupContactsCard groupContacts={groupsContacts} />
               </Col>
             </Row>
           </Col>
@@ -50,4 +50,3 @@ export const GroupPage = memo(() => {
     </Row>
   )
 })
-

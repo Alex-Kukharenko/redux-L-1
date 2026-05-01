@@ -2,17 +2,18 @@ import { memo, useMemo } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { ContactCard } from 'src/components/ContactCard'
 import { Loader } from 'src/components/Loader'
+import { useContacts } from 'src/query/useContacts'
 import { useAppSelector } from 'src/store/hooks'
 
 export const FavoriteListPage = memo(() => {
-  const allContacts = useAppSelector((state) => state.contacts.data)
+  const { data: allContacts = [], isLoading } = useContacts()
   const favoriteIds = useAppSelector((state) => state.favorites.data)
-  const loading = useAppSelector(state => state.contacts.loading);
+
   const contacts = useMemo(
     () => allContacts.filter(({ id }) => favoriteIds.includes(id)),
     [allContacts, favoriteIds],
   )
-  if (loading) return <Loader />;
+  if (isLoading) return <Loader />
   return (
     <Row xxl={4} className="g-4">
       {contacts.map((contact) => (
@@ -23,4 +24,3 @@ export const FavoriteListPage = memo(() => {
     </Row>
   )
 })
-
