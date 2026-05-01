@@ -1,4 +1,4 @@
-import React, { memo } from 'react'
+import { memo } from 'react'
 import { GroupContactsCard } from 'src/components/GroupContactsCard'
 import { Col, Row } from 'react-bootstrap'
 import { Loader } from 'src/components/Loader'

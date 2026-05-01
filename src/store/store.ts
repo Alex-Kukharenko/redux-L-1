@@ -1,14 +1,15 @@
 import { configureStore } from '@reduxjs/toolkit'
-import { contactsReducer } from './contacts/contactsSlice'
-import { groupReducer } from './groups/groupSlice'
 import { favoritesReducer } from './favorites/favoritesSlice'
+import { apiSlice } from './api/apiSlice'
 
 export const store = configureStore({
   reducer: {
-    contacts: contactsReducer,
-    groups: groupReducer,
+    [apiSlice.reducerPath]: apiSlice.reducer,
     favorites: favoritesReducer,
   },
+
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(apiSlice.middleware),
+
   devTools: true,
 })
 

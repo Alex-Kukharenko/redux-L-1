@@ -7,20 +7,26 @@ import { useAppDispatch } from 'src/store/hooks'
 import './MainApp.scss'
 import { useEffect } from 'react'
 import { favoritesSetAll } from 'src/store/favorites/favoritesSlice'
+import { useGetContactsQuery } from 'src/store/api/apiSlice'
 
 export const MainApp = () => {
   const dispatch = useAppDispatch()
 
+  const { data: contacts = [] } = useGetContactsQuery()
+
   useEffect(() => {
-    dispatch(
-      favoritesSetAll([
-        DATA_CONTACT[0].id,
-        DATA_CONTACT[1].id,
-        DATA_CONTACT[2].id,
-        DATA_CONTACT[3].id,
-      ]),
-    )
-  }, [dispatch])
+    if (contacts.length > 0) {
+      dispatch(
+        favoritesSetAll([
+          DATA_CONTACT[0].id,
+          DATA_CONTACT[1].id,
+          DATA_CONTACT[2].id,
+          DATA_CONTACT[3].id,
+        ]),
+      )
+    }
+  }, [contacts, dispatch])
+
   return (
     <ThemeProvider
       breakpoints={['xxxl', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs', 'xxs']}
