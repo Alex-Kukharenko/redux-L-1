@@ -1,29 +1,17 @@
-import { createStore, combineReducers, compose, StoreEnhancer, applyMiddleware } from 'redux'
-import { thunk, ThunkDispatch } from 'redux-thunk'
-import { contactsReducer } from './contacts/reducer'
-import { groupsReducer } from './groups/reducer'
-import { favoritesReducer } from './favorites/reducer'
-import { RootAction } from './actions'
+import { configureStore } from '@reduxjs/toolkit'
+import { favoritesReducer } from './favorites/favoritesSlice'
+import { apiSlice } from './api/apiSlice'
 
-declare global {
-  interface Window {
-    __REDUX_DEVTOOLS_EXTENSION_COMPOSE__?: typeof compose
-  }
-}
+export const store = configureStore({
+  reducer: {
+    [apiSlice.reducerPath]: apiSlice.reducer,
+    favorites: favoritesReducer,
+  },
 
-const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(apiSlice.middleware),
 
-const rootReducer = combineReducers({
-  contacts: contactsReducer,
-  groups: groupsReducer,
-  favorites: favoritesReducer,
+  devTools: true,
 })
 
-export const store = createStore(
-  rootReducer,
-  undefined,
-  composeEnhancers(applyMiddleware(thunk)) as StoreEnhancer,
-)
-
-export type RootState = ReturnType<typeof rootReducer>
-export type AppDispatch = ThunkDispatch<RootState, void, RootAction>
+export type RootState = ReturnType<typeof store.getState>
+export type AppDispatch = typeof store.dispatch

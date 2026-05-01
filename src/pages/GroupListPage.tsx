@@ -1,14 +1,13 @@
-import React, { memo } from 'react'
-import { useAppSelector } from 'src/store/hooks'
+import { memo } from 'react'
 import { GroupContactsCard } from 'src/components/GroupContactsCard'
 import { Col, Row } from 'react-bootstrap'
 import { Loader } from 'src/components/Loader'
+import { useGetGroupsQuery } from 'src/store/api/apiSlice'
 
 export const GroupListPage = memo(() => {
-  const groups = useAppSelector((state) => state.groups.data)
- const loading = useAppSelector(state => state.groups.loading);
+  const { data: groups = [], isLoading } = useGetGroupsQuery()
 
-  if (loading) return <Loader />;
+  if (isLoading) return <Loader />
   return (
     <Row xxl={4}>
       {groups.map((groupContacts) => (
@@ -19,4 +18,3 @@ export const GroupListPage = memo(() => {
     </Row>
   )
 })
-

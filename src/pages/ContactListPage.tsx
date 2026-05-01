@@ -3,22 +3,18 @@ import { Col, Row } from 'react-bootstrap'
 import { ContactCard } from 'src/components/ContactCard'
 import { FilterForm, FilterFormValues } from 'src/components/FilterForm'
 import { ContactDto } from 'src/types/dto/ContactDto'
-import { useAppSelector } from 'src/store/hooks'
 import { Loader } from 'src/components/Loader'
+import { useGetContactsQuery, useGetGroupsQuery } from 'src/store/api/apiSlice'
 
 export const ContactListPage = memo(() => {
-  const allContacts = useAppSelector((state) => state.contacts.data)
-  const groups = useAppSelector((state) => state.groups.data)
-  const loading = useAppSelector(state => 
-    state.contacts.loading || state.groups.loading
-  );
+  const { data: allContacts = [], isLoading: contactsLoading } = useGetContactsQuery()
+  const { data: groups = [], isLoading: groupsLoading } = useGetGroupsQuery()
 
   const [contacts, setContacts] = useState<ContactDto[]>(allContacts)
   // когда данные загрузились — обновляем локальный стейт
   useEffect(() => {
-    setContacts(allContacts);
-  }, [allContacts]);
-
+    setContacts(allContacts)
+  }, [allContacts])
 
   const onSubmit = (fv: Partial<FilterFormValues>) => {
     let findContacts: ContactDto[] = allContacts
@@ -38,7 +34,7 @@ export const ContactListPage = memo(() => {
 
     setContacts(findContacts)
   }
- if (loading) return <Loader />;
+  if (contactsLoading || groupsLoading) return <Loader />
   return (
     <Row xxl={1}>
       <Col className="mb-3">
@@ -56,4 +52,3 @@ export const ContactListPage = memo(() => {
     </Row>
   )
 })
-
