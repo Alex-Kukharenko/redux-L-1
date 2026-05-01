@@ -1,31 +1,30 @@
 import { ThemeProvider } from 'react-bootstrap'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { DATA_CONTACT, DATA_GROUP_CONTACT } from 'src/__data__'
+import { DATA_CONTACT } from 'src/__data__'
 import { Layout } from 'src/components/Layout'
 import { ContactListPage, ContactPage, FavoriteListPage, GroupListPage, GroupPage } from 'src/pages'
-
-import { contactsSetAll } from 'src/store/contacts/actions'
-import { favoritesSetAll } from 'src/store/favorites/actions'
-import { groupsSetAll } from 'src/store/groups/actions'
 import { useAppDispatch } from 'src/store/hooks'
 import './MainApp.scss'
 import { useEffect } from 'react'
-import { fetchContacts } from 'src/store/contacts/thunk'
-import { fetchGroup } from 'src/store/groups/thunk'
+import { fetchGroup } from 'src/store/groups/groupSlice'
+import { fetchContacts } from 'src/store/contacts/contactsSlice'
+import { favoritesSetAll } from 'src/store/favorites/favoritesSlice'
 
 export const MainApp = () => {
   const dispatch = useAppDispatch()
 
- useEffect(()=> {
-  dispatch(fetchContacts())
-  dispatch(fetchGroup())
-  dispatch(favoritesSetAll([
-    DATA_CONTACT[0].id,
-    DATA_CONTACT[1].id,
-    DATA_CONTACT[2].id,
-    DATA_CONTACT[3].id
-  ]))
- }, [dispatch])
+  useEffect(() => {
+    dispatch(fetchContacts())
+    dispatch(fetchGroup())
+    dispatch(
+      favoritesSetAll([
+        DATA_CONTACT[0].id,
+        DATA_CONTACT[1].id,
+        DATA_CONTACT[2].id,
+        DATA_CONTACT[3].id,
+      ]),
+    )
+  }, [dispatch])
   return (
     <ThemeProvider
       breakpoints={['xxxl', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs', 'xxs']}
@@ -50,4 +49,3 @@ export const MainApp = () => {
     </ThemeProvider>
   )
 }
-
