@@ -6,16 +6,12 @@ import { ContactListPage, ContactPage, FavoriteListPage, GroupListPage, GroupPag
 import { useAppDispatch } from 'src/store/hooks'
 import './MainApp.scss'
 import { useEffect } from 'react'
-import { fetchGroup } from 'src/store/groups/groupSlice'
-import { fetchContacts } from 'src/store/contacts/contactsSlice'
 import { favoritesSetAll } from 'src/store/favorites/favoritesSlice'
 
 export const MainApp = () => {
   const dispatch = useAppDispatch()
 
   useEffect(() => {
-    dispatch(fetchContacts())
-    dispatch(fetchGroup())
     dispatch(
       favoritesSetAll([
         DATA_CONTACT[0].id,
