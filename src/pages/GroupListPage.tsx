@@ -2,10 +2,10 @@ import { memo } from 'react'
 import { GroupContactsCard } from 'src/components/GroupContactsCard'
 import { Col, Row } from 'react-bootstrap'
 import { Loader } from 'src/components/Loader'
-import { useGroups } from 'src/query/useGroups'
+import { useGetGroupsQuery } from 'src/store/api/apiSlice'
 
 export const GroupListPage = memo(() => {
-  const { data: groups = [], isLoading } = useGroups()
+  const { data: groups = [], isLoading } = useGetGroupsQuery()
 
   if (isLoading) return <Loader />
   return (

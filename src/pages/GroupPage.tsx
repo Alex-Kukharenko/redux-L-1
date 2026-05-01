@@ -5,15 +5,13 @@ import { ContactCard } from 'src/components/ContactCard'
 import { Empty } from 'src/components/Empty'
 import { GroupContactsCard } from 'src/components/GroupContactsCard'
 import { Loader } from 'src/components/Loader'
-import { useContacts } from 'src/query/useContacts'
-import { useGroups } from 'src/query/useGroups'
-import { useAppSelector } from 'src/store/hooks'
+import { useGetContactsQuery, useGetGroupsQuery } from 'src/store/api/apiSlice'
 
 export const GroupPage = memo(() => {
   const { groupId } = useParams()
 
-  const { data: allContacts = [], isLoading: contactsLoading } = useContacts()
-  const { data: groups = [], isLoading: groupsLoading } = useGroups()
+  const { data: allContacts = [], isLoading: contactsLoading } = useGetContactsQuery()
+  const { data: groups = [], isLoading: groupsLoading } = useGetGroupsQuery()
 
   const groupsContacts = groups.find(({ id }) => id === groupId)
 

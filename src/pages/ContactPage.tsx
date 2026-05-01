@@ -4,11 +4,11 @@ import { useParams } from 'react-router-dom'
 import { ContactCard } from 'src/components/ContactCard'
 import { Empty } from 'src/components/Empty'
 import { Loader } from 'src/components/Loader'
-import { useContacts } from 'src/query/useContacts'
+import { useGetContactsQuery } from 'src/store/api/apiSlice'
 
 export const ContactPage: FC = () => {
   const { contactId } = useParams<{ contactId: string }>()
-  const { data: allContacts = [], isLoading } = useContacts()
+  const { data: allContacts = [], isLoading } = useGetContactsQuery()
   const contact = allContacts.find(({ id }) => id === contactId)
 
   if (isLoading) return <Loader />

@@ -4,12 +4,11 @@ import { ContactCard } from 'src/components/ContactCard'
 import { FilterForm, FilterFormValues } from 'src/components/FilterForm'
 import { ContactDto } from 'src/types/dto/ContactDto'
 import { Loader } from 'src/components/Loader'
-import { useContacts } from 'src/query/useContacts'
-import { useGroups } from 'src/query/useGroups'
+import { useGetContactsQuery, useGetGroupsQuery } from 'src/store/api/apiSlice'
 
 export const ContactListPage = memo(() => {
-  const { data: allContacts = [], isLoading: contactsLoading } = useContacts()
-  const { data: groups = [], isLoading: groupsLoading } = useGroups()
+  const { data: allContacts = [], isLoading: contactsLoading } = useGetContactsQuery()
+  const { data: groups = [], isLoading: groupsLoading } = useGetGroupsQuery()
 
   const [contacts, setContacts] = useState<ContactDto[]>(allContacts)
   // когда данные загрузились — обновляем локальный стейт
