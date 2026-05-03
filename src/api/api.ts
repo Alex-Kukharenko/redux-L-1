@@ -10,8 +10,7 @@ class Api {
       const response = await fetch(`${BASE_URL}${url}`, {
         ...config,
         headers: {
-          'content-type': 'application/json',
-          ...config?.headers,
+           ...config?.headers,
         },
       })
 
