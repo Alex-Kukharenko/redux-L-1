@@ -1,16 +1,19 @@
-import { memo } from 'react'
 import { GroupContactsCard } from 'src/components/GroupContactsCard'
 import { Col, Row } from 'react-bootstrap'
 import { Loader } from 'src/components/Loader'
-import { useGetGroupsQuery } from 'src/store/api/apiSlice'
+import { observer } from 'mobx-react-lite'
+import { useEffect } from 'react'
+import { groupsStore } from 'src/store/mobx/GroupsStore'
 
-export const GroupListPage = memo(() => {
-  const { data: groups = [], isLoading } = useGetGroupsQuery()
+export const GroupListPage = observer(() => {
+  useEffect(() => {
+    groupsStore.fetchGroups()
+  }, [])
 
-  if (isLoading) return <Loader />
+  if (groupsStore.loading) return <Loader />
   return (
     <Row xxl={4}>
-      {groups.map((groupContacts) => (
+      {groupsStore.data.map((groupContacts) => (
         <Col key={groupContacts.id}>
           <GroupContactsCard groupContacts={groupContacts} withLink />
         </Col>
