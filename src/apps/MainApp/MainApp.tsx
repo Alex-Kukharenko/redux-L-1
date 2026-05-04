@@ -1,31 +1,42 @@
+import React, { useEffect } from 'react'
+import { observer } from 'mobx-react-lite'
+import { reaction } from 'mobx'
 import { ThemeProvider } from 'react-bootstrap'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { DATA_CONTACT } from 'src/__data__'
 import { Layout } from 'src/components/Layout'
-import { ContactListPage, ContactPage, FavoriteListPage, GroupListPage, GroupPage } from 'src/pages'
-import { useAppDispatch } from 'src/store/hooks'
+import {
+  ContactListPage,
+  ContactPage,
+  FavoriteListPage,
+  GroupListPage,
+  GroupPage
+} from 'src/pages'
+import { contactsStore } from 'src/store/mobx/ContactsStore'
+import { favoritesStore } from 'src/store/mobx/FavoritesStore'
 import './MainApp.scss'
-import { useEffect } from 'react'
-import { favoritesSetAll } from 'src/store/favorites/favoritesSlice'
-import { useGetContactsQuery } from 'src/store/api/apiSlice'
 
-export const MainApp = () => {
-  const dispatch = useAppDispatch()
-
-  const { data: contacts = [] } = useGetContactsQuery()
-
+export const MainApp = observer(() => {
   useEffect(() => {
-    if (contacts.length > 0) {
-      dispatch(
-        favoritesSetAll([
-          DATA_CONTACT[0].id,
-          DATA_CONTACT[1].id,
-          DATA_CONTACT[2].id,
-          DATA_CONTACT[3].id,
-        ]),
-      )
-    }
-  }, [contacts, dispatch])
+  
+    contactsStore.fetchContacts()
+
+   
+    const dispose = reaction(
+      () => contactsStore.data.length,
+      (length) => {
+        if (length > 0) {
+          favoritesStore.setAll([
+            contactsStore.data[0].id,
+            contactsStore.data[1].id,
+            contactsStore.data[2].id,
+            contactsStore.data[3].id,
+          ])
+        }
+      }
+    )
+
+    return dispose
+  }, [])
 
   return (
     <ThemeProvider
@@ -50,4 +61,4 @@ export const MainApp = () => {
       </BrowserRouter>
     </ThemeProvider>
   )
-}
+})

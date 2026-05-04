@@ -1,19 +1,26 @@
-import { memo, useMemo } from 'react'
+import { observer } from 'mobx-react-lite'
+import { useEffect, useMemo } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { ContactCard } from 'src/components/ContactCard'
 import { Loader } from 'src/components/Loader'
-import { useGetContactsQuery } from 'src/store/api/apiSlice'
-import { useAppSelector } from 'src/store/hooks'
+import { contactsStore } from 'src/store/mobx/ContactsStore'
+import { favoritesStore } from 'src/store/mobx/FavoritesStore'
 
-export const FavoriteListPage = memo(() => {
-  const { data: allContacts = [], isLoading } = useGetContactsQuery()
-  const favoriteIds = useAppSelector((state) => state.favorites.data)
+export const FavoriteListPage = observer(() => {
+ 
+  useEffect(()=>{
+    if (contactsStore.data.length === 0) {
+      contactsStore.fetchContacts()
+    }
+  }, [])
+ 
 
   const contacts = useMemo(
-    () => allContacts.filter(({ id }) => favoriteIds.includes(id)),
-    [allContacts, favoriteIds],
+    () => contactsStore.data.filter(({ id }) => favoritesStore.data.includes(id)),
+    [contactsStore.data, favoritesStore.data],
   )
-  if (isLoading) return <Loader />
+
+  if (contactsStore.loading) return <Loader />
   return (
     <Row xxl={4} className="g-4">
       {contacts.map((contact) => (
