@@ -1,44 +1,61 @@
-import { memo, useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { observer } from 'mobx-react-lite'
 import { Col, Row } from 'react-bootstrap'
 import { ContactCard } from 'src/components/ContactCard'
-import { FilterForm, FilterFormValues } from 'src/components/FilterForm'
-import { ContactDto } from 'src/types/dto/ContactDto'
+import { FilterForm } from 'src/components/FilterForm'
+import type { FilterFormValues } from 'src/components/FilterForm'
 import { Loader } from 'src/components/Loader'
-import { useGetContactsQuery, useGetGroupsQuery } from 'src/store/api/apiSlice'
+import { contactsStore } from 'src/store/mobx/ContactsStore'
+import { groupsStore } from 'src/store/mobx/GroupsStore'
+import type { ContactDto } from 'src/types/dto/ContactDto'
 
-export const ContactListPage = memo(() => {
-  const { data: allContacts = [], isLoading: contactsLoading } = useGetContactsQuery()
-  const { data: groups = [], isLoading: groupsLoading } = useGetGroupsQuery()
+export const ContactListPage = observer(() => {
 
-  const [contacts, setContacts] = useState<ContactDto[]>(allContacts)
-  // когда данные загрузились — обновляем локальный стейт
+  const [filtered, setFiltered] = useState<ContactDto[] | null>(null)
+
   useEffect(() => {
-    setContacts(allContacts)
-  }, [allContacts])
+    if (contactsStore.data.length === 0) {
+      contactsStore.fetchContacts()
+    }
+    if (groupsStore.data.length === 0) {
+      groupsStore.fetchGroups()
+    }
+  }, [])
+
+  const contacts = filtered ?? contactsStore.data
 
   const onSubmit = (fv: Partial<FilterFormValues>) => {
-    let findContacts: ContactDto[] = allContacts
+    let findContacts: ContactDto[] = contactsStore.data
 
     if (fv.name) {
       const fvName = fv.name.toLowerCase()
-      findContacts = findContacts.filter(({ name }) => name.toLowerCase().indexOf(fvName) > -1)
+      findContacts = findContacts.filter(({ name }) =>
+        name.toLowerCase().indexOf(fvName) > -1
+      )
     }
 
     if (fv.groupId) {
-      const groupContacts = groups.find(({ id }) => id === fv.groupId)
-
+      const groupContacts = groupsStore.data.find(({ id }) => id === fv.groupId)
       if (groupContacts) {
-        findContacts = findContacts.filter(({ id }) => groupContacts.contactIds.includes(id))
+        findContacts = findContacts.filter(({ id }) =>
+          groupContacts.contactIds.includes(id)
+        )
       }
     }
 
-    setContacts(findContacts)
+    setFiltered(findContacts)
   }
-  if (contactsLoading || groupsLoading) return <Loader />
+
+  if (contactsStore.loading || groupsStore.loading) return <Loader />
+
   return (
     <Row xxl={1}>
       <Col className="mb-3">
-        <FilterForm groupContactsList={groups} initialValues={{}} onSubmit={onSubmit} />
+        <FilterForm
+          groupContactsList={groupsStore.data}
+          initialValues={{}}
+          onSubmit={onSubmit}
+        />
       </Col>
       <Col>
         <Row xxl={4} className="g-4">
