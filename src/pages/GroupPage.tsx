@@ -1,36 +1,43 @@
-import { memo, useMemo } from 'react'
+import { observer } from 'mobx-react-lite'
+import { useEffect, useMemo } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useParams } from 'react-router-dom'
 import { ContactCard } from 'src/components/ContactCard'
 import { Empty } from 'src/components/Empty'
 import { GroupContactsCard } from 'src/components/GroupContactsCard'
 import { Loader } from 'src/components/Loader'
-import { useAppSelector } from 'src/store/hooks'
+import { contactsStore } from 'src/store/mobx/ContactsStore'
+import { groupsStore } from 'src/store/mobx/GroupsStore'
 
-export const GroupPage = memo(() => {
+
+export const GroupPage = observer(() => {
   const { groupId } = useParams()
-   const loading = useAppSelector(state => 
-    state.groups.loading || state.contacts.loading
-  );
-  const groupContacts = useAppSelector((state) =>
-    state.groups.data.find(({ id }) => id === groupId),
-  )
-  const allContacts = useAppSelector((state) => state.contacts.data)
+
+    useEffect(() => {
+       if (contactsStore.data.length === 0) {
+      contactsStore.fetchContacts()
+    }
+    if (groupsStore.data.length === 0) {
+      groupsStore.fetchGroups()
+    }
+  }, [])
+
+  const groupsContacts = groupsStore.data.find(({ id }) => id === groupId)
 
   const contacts = useMemo(
     () =>
-      groupContacts ? allContacts.filter(({ id }) => groupContacts.contactIds.includes(id)) : [],
-    [allContacts, groupContacts],
+      groupsContacts ? contactsStore.data.filter(({ id }) => groupsContacts.contactIds.includes(id)) : [],
+    [contactsStore.data, groupsContacts],
   )
-    if (loading) return <Loader/>;
+   if (contactsStore.loading || groupsStore.loading) return <Loader />
   return (
     <Row className="g-4">
-      {groupContacts ? (
+      {groupsContacts ? (
         <>
           <Col xxl={12}>
             <Row xxl={3}>
               <Col className="mx-auto">
-                <GroupContactsCard groupContacts={groupContacts} />
+                <GroupContactsCard groupContacts={groupsContacts} />
               </Col>
             </Row>
           </Col>
@@ -50,4 +57,3 @@ export const GroupPage = memo(() => {
     </Row>
   )
 })
-

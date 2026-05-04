@@ -1,31 +1,43 @@
+import React, { useEffect } from 'react'
+import { observer } from 'mobx-react-lite'
+import { reaction } from 'mobx'
 import { ThemeProvider } from 'react-bootstrap'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import { DATA_CONTACT, DATA_GROUP_CONTACT } from 'src/__data__'
 import { Layout } from 'src/components/Layout'
-import { ContactListPage, ContactPage, FavoriteListPage, GroupListPage, GroupPage } from 'src/pages'
-
-import { contactsSetAll } from 'src/store/contacts/actions'
-import { favoritesSetAll } from 'src/store/favorites/actions'
-import { groupsSetAll } from 'src/store/groups/actions'
-import { useAppDispatch } from 'src/store/hooks'
+import {
+  ContactListPage,
+  ContactPage,
+  FavoriteListPage,
+  GroupListPage,
+  GroupPage
+} from 'src/pages'
+import { contactsStore } from 'src/store/mobx/ContactsStore'
+import { favoritesStore } from 'src/store/mobx/FavoritesStore'
 import './MainApp.scss'
-import { useEffect } from 'react'
-import { fetchContacts } from 'src/store/contacts/thunk'
-import { fetchGroup } from 'src/store/groups/thunk'
 
-export const MainApp = () => {
-  const dispatch = useAppDispatch()
+export const MainApp = observer(() => {
+  useEffect(() => {
+  
+    contactsStore.fetchContacts()
 
- useEffect(()=> {
-  dispatch(fetchContacts())
-  dispatch(fetchGroup())
-  dispatch(favoritesSetAll([
-    DATA_CONTACT[0].id,
-    DATA_CONTACT[1].id,
-    DATA_CONTACT[2].id,
-    DATA_CONTACT[3].id
-  ]))
- }, [dispatch])
+   
+    const dispose = reaction(
+      () => contactsStore.data.length,
+      (length) => {
+        if (length > 0) {
+          favoritesStore.setAll([
+            contactsStore.data[0].id,
+            contactsStore.data[1].id,
+            contactsStore.data[2].id,
+            contactsStore.data[3].id,
+          ])
+        }
+      }
+    )
+
+    return dispose
+  }, [])
+
   return (
     <ThemeProvider
       breakpoints={['xxxl', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs', 'xxs']}
@@ -49,5 +61,4 @@ export const MainApp = () => {
       </BrowserRouter>
     </ThemeProvider>
   )
-}
-
+})
